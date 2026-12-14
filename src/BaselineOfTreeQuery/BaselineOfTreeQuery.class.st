@@ -1,10 +1,11 @@
 Class {
-	#name : #BaselineOfTreeQuery,
-	#superclass : #BaselineOf,
-	#category : #BaselineOfTreeQuery
+	#name : 'BaselineOfTreeQuery',
+	#superclass : 'BaselineOf',
+	#category : 'BaselineOfTreeQuery',
+	#package : 'BaselineOfTreeQuery'
 }
 
-{ #category : #baselines }
+{ #category : 'baselines' }
 BaselineOfTreeQuery >> baseline: spec [
 	<baseline>
 	spec
@@ -26,7 +27,7 @@ BaselineOfTreeQuery >> baseline: spec [
 				group: 'tests' with: #('TreeQuery-Tests') ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 BaselineOfTreeQuery >> projectClass [
     ^ MetacelloCypressBaselineProject
 ]

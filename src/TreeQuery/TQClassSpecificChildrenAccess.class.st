@@ -4,45 +4,47 @@ I am a strategy composed of other strategies allowing to access children of obje
 If none of the registred strategies match, I fallback to my #defaultStrategy.
 "
 Class {
-	#name : #TQClassSpecificChildrenAccess,
-	#superclass : #TQChildrenAccessStrategy,
+	#name : 'TQClassSpecificChildrenAccess',
+	#superclass : 'TQChildrenAccessStrategy',
 	#instVars : [
 		'classToAccessStrategyDict',
 		'defaultStrategy'
 	],
-	#category : #'TreeQuery-Query'
+	#category : 'TreeQuery-Query',
+	#package : 'TreeQuery',
+	#tag : 'Query'
 }
 
-{ #category : #api }
+{ #category : 'api' }
 TQClassSpecificChildrenAccess >> accessChildrenVia: aTQChildrenAccessStrategy for: aClass [
 	"Specify that aTQChildrenAccessStrategy is used to access children of aClass instances."
 	classToAccessStrategyDict at: aClass put: aTQChildrenAccessStrategy
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQClassSpecificChildrenAccess >> childrenFor: anObject [
 	^ (classToAccessStrategyDict
 		at: anObject class
 		ifAbsent: [ defaultStrategy ]) childrenFor: anObject
 ]
 
-{ #category : #api }
+{ #category : 'api' }
 TQClassSpecificChildrenAccess >> defaultChildrenBlock: aBlock [
 	self defaultStrategy: (TQBlockChildrenAccess block: aBlock)
 ]
 
-{ #category : #api }
+{ #category : 'api' }
 TQClassSpecificChildrenAccess >> defaultStrategy: aChildrenAccessStrategy [
 	defaultStrategy := aChildrenAccessStrategy
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TQClassSpecificChildrenAccess >> initialize [
 	super initialize.
 	classToAccessStrategyDict := Dictionary new
 ]
 
-{ #category : #api }
+{ #category : 'api' }
 TQClassSpecificChildrenAccess >> useChildrenBlock: aBlock for: aClass [
 	self accessChildrenVia: (TQBlockChildrenAccess block: aBlock) for: aClass
 ]

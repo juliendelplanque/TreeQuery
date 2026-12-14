@@ -1,42 +1,44 @@
 Class {
-	#name : #TQPathPredicate,
-	#superclass : #TQPredicate,
+	#name : 'TQPathPredicate',
+	#superclass : 'TQPredicate',
 	#instVars : [
 		'path'
 	],
-	#category : #'TreeQuery-Predicates'
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQPathPredicate class >> path: aCollectionOfTQPredicat [
 	^ self new
 		path: aCollectionOfTQPredicat;
 		yourself
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQPathPredicate >> concatenateWith: aTQAtomicPredicate [
 	^ self
 		path: self path , { aTQAtomicPredicate };
 		yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQPathPredicate >> path [
 	^ path
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQPathPredicate >> path: anObject [
 	path := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQPathPredicate >> pathSeparatorForPrinting [
 	^ self subclassResponsibility
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQPathPredicate >> printOn: aStream [
 	super printOn: aStream.
 	aStream nextPut: $(.
@@ -46,7 +48,7 @@ TQPathPredicate >> printOn: aStream [
 	aStream nextPut: $)
 ]
 
-{ #category : #converting }
+{ #category : 'converting' }
 TQPathPredicate >> withoutFirstPredicate [
 	^ self class path: self path allButFirst
 ]

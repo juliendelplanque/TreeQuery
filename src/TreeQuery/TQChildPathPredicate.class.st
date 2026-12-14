@@ -1,15 +1,17 @@
 Class {
-	#name : #TQChildPathPredicate,
-	#superclass : #TQPathPredicate,
-	#category : #'TreeQuery-Predicates'
+	#name : 'TQChildPathPredicate',
+	#superclass : 'TQPathPredicate',
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQChildPathPredicate >> / aTQPredicate [
 	^ self concatenateWith: aTQPredicate
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQChildPathPredicate >> matches: aTQNodeWrapper [
 	| withoutFirst |
 	(self path first matches: aTQNodeWrapper)
@@ -22,7 +24,7 @@ TQChildPathPredicate >> matches: aTQNodeWrapper [
 		anySatisfy: [ :wrappedChild | withoutFirst matches: wrappedChild ].
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQChildPathPredicate >> pathSeparatorForPrinting [
 	^ $/
 ]

@@ -1,6 +1,6 @@
-Extension { #name : #Symbol }
+Extension { #name : 'Symbol' }
 
-{ #category : #'*TreeQuery' }
+{ #category : '*TreeQuery' }
 Symbol >> asTQPredicate [
 	^ TQBlockPredicate predicateBlock: self
 ]

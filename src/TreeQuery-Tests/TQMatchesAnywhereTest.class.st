@@ -2,12 +2,14 @@
 A TQMatchesAnywhereTest is a test class for testing the behavior of TQMatchesAnywhere
 "
 Class {
-	#name : #TQMatchesAnywhereTest,
-	#superclass : #TQSearchStrategyTest,
-	#category : #'TreeQuery-Tests-Query'
+	#name : 'TQMatchesAnywhereTest',
+	#superclass : 'TQSearchStrategyTest',
+	#category : 'TreeQuery-Tests-Query',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Query'
 }
 
-{ #category : #test }
+{ #category : 'test' }
 TQMatchesAnywhereTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk
@@ -18,7 +20,7 @@ TQMatchesAnywhereTest >> testSearch [
 	self assert: (query runOn: tree childrenBlock: #allButFirst)
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 TQMatchesAnywhereTest >> testSearch2 [
 	| query |
 	query := TreeQuery anyWalk

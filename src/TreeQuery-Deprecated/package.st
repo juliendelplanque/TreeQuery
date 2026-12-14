@@ -1,1 +1,1 @@
-Package { #name : #'TreeQuery-Deprecated' }
+Package { #name : 'TreeQuery-Deprecated' }

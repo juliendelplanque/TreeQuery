@@ -2,12 +2,14 @@
 A TQObjectIdentityPredicateTest is a test class for testing the behavior of TQObjectIdentityPredicate
 "
 Class {
-	#name : #TQObjectIdentityPredicateTest,
-	#superclass : #TestCase,
-	#category : #'TreeQuery-Tests-Predicates'
+	#name : 'TQObjectIdentityPredicateTest',
+	#superclass : 'TestCase',
+	#category : 'TreeQuery-Tests-Predicates',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Predicates'
 }
 
-{ #category : #test }
+{ #category : 'test' }
 TQObjectIdentityPredicateTest >> testMatches [
 	| object |
 	object := Object new.

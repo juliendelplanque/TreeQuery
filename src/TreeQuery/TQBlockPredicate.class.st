@@ -2,37 +2,39 @@
 Matches if my #predicateBlock evaluate to true for the node provided to #matches:.
 "
 Class {
-	#name : #TQBlockPredicate,
-	#superclass : #TQAtomicPredicate,
+	#name : 'TQBlockPredicate',
+	#superclass : 'TQAtomicPredicate',
 	#instVars : [
 		'predicateBlock'
 	],
-	#category : #'TreeQuery-Predicates'
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQBlockPredicate class >> predicateBlock: aBlock [
 	^ self new
 		predicateBlock: aBlock;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQBlockPredicate >> matches: aTQNodeWrapper [
 	^ self predicateBlock value: aTQNodeWrapper wrappedNode
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQBlockPredicate >> predicateBlock [
 	^ predicateBlock
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQBlockPredicate >> predicateBlock: anObject [
 	predicateBlock := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQBlockPredicate >> printOn: aStream [
 	super printOn: aStream.
 	aStream nextPut: $(.

@@ -2,42 +2,44 @@
 A predicate is said to be atomic if it does not rely on the result of an other predicate to decide whether a node provided to #matches: methods matches or not.
 "
 Class {
-	#name : #TQAtomicPredicate,
-	#superclass : #TQPredicate,
-	#category : #'TreeQuery-Predicates'
+	#name : 'TQAtomicPredicate',
+	#superclass : 'TQPredicate',
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> / aTQPredicate [
 	^ TQChildPathPredicate path: { self . aTQPredicate }
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> > aCollectionOfTQPredicates [
 	^ self predicatesForChildren: aCollectionOfTQPredicates
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> >> aCollectionOfTQPredicates [
 	^ self strictPredicatesForChildren: aCollectionOfTQPredicates
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> \ aTQPredicate [
 	^ self parentPredicate: aTQPredicate
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> parentPredicate: aTQPredicate [
 	^ TQParentPathPredicate path: { self . aTQPredicate }
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> predicatesForChildren: aCollectionOfTQPredicates [
 	^ TQCompositePredicate predicate: self children: aCollectionOfTQPredicates
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQAtomicPredicate >> strictPredicatesForChildren: aCollectionOfTQPredicates [
 	^ TQStrictCompositePredicate predicate: self children: aCollectionOfTQPredicates
 ]

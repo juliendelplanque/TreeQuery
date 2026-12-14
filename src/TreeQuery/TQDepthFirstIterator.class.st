@@ -2,20 +2,22 @@
 I am an iterator used to walk a tree depth-first.
 "
 Class {
-	#name : #TQDepthFirstIterator,
-	#superclass : #TQTreeIterator,
+	#name : 'TQDepthFirstIterator',
+	#superclass : 'TQTreeIterator',
 	#instVars : [
 		'visitStack'
 	],
-	#category : #'TreeQuery-Core'
+	#category : 'TreeQuery-Core',
+	#package : 'TreeQuery',
+	#tag : 'Core'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQDepthFirstIterator >> hasNext [
 	^ visitStack isNotEmpty
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TQDepthFirstIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	super initializeForRoot: anObject childrenBlock: aBlock.
 	visitStack := Stack new
@@ -23,7 +25,7 @@ TQDepthFirstIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 						yourself
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQDepthFirstIterator >> next [
 	| nextWrapped |
 	self checkHasNext.
@@ -37,13 +39,13 @@ TQDepthFirstIterator >> next [
 	^ nextWrapped
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQDepthFirstIterator >> peek [
 	self checkHasNext.
 	^ visitStack top
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQDepthFirstIterator >> peekParent [
 	self checkHasNext.
 	^ visitStack top parent

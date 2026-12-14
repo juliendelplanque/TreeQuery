@@ -1,6 +1,6 @@
-Extension { #name : #BlockClosure }
+Extension { #name : 'BlockClosure' }
 
-{ #category : #'*TreeQuery' }
+{ #category : '*TreeQuery' }
 BlockClosure >> asTQPredicate [
 	^ TQBlockPredicate predicateBlock: self
 ]

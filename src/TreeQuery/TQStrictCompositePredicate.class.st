@@ -1,10 +1,12 @@
 Class {
-	#name : #TQStrictCompositePredicate,
-	#superclass : #TQCompositePredicate,
-	#category : #'TreeQuery-Predicates'
+	#name : 'TQStrictCompositePredicate',
+	#superclass : 'TQCompositePredicate',
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQStrictCompositePredicate >> matches: aTQNodeWrapper [
 	| matchedChildren |
 	(self predicate matches: aTQNodeWrapper)

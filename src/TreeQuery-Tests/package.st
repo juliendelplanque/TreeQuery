@@ -1,1 +1,1 @@
-Package { #name : #'TreeQuery-Tests' }
+Package { #name : 'TreeQuery-Tests' }

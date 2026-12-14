@@ -8,17 +8,19 @@ My subclasses should override #childrenFor:.
 I can mimic the behaviour of a block with a single argument as I understand #value:.
 "
 Class {
-	#name : #TQChildrenAccessStrategy,
-	#superclass : #Object,
-	#category : #'TreeQuery-Query'
+	#name : 'TQChildrenAccessStrategy',
+	#superclass : 'Object',
+	#category : 'TreeQuery-Query',
+	#package : 'TreeQuery',
+	#tag : 'Query'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQChildrenAccessStrategy >> childrenFor: anObject [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQChildrenAccessStrategy >> value: anObject [
 	^ self childrenFor: anObject
 ]

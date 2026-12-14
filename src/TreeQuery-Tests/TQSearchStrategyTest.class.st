@@ -2,20 +2,22 @@
 A TQSearchStrategyTest is a test class for testing the behavior of TQSearchStrategy
 "
 Class {
-	#name : #TQSearchStrategyTest,
-	#superclass : #TestCase,
+	#name : 'TQSearchStrategyTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'tree'
 	],
-	#category : #'TreeQuery-Tests-Query'
+	#category : 'TreeQuery-Tests-Query',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Query'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQSearchStrategyTest class >> isAbstract [
 	^ self = TQSearchStrategy
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 TQSearchStrategyTest >> setUp [
 	tree := #(1 
 		(2 

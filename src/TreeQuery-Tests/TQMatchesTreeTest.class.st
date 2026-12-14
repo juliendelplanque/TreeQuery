@@ -2,12 +2,14 @@
 A TQMatchesTreeTest is a test class for testing the behavior of TQMatchesTree
 "
 Class {
-	#name : #TQMatchesTreeTest,
-	#superclass : #TQSearchStrategyTest,
-	#category : #'TreeQuery-Tests-Query'
+	#name : 'TQMatchesTreeTest',
+	#superclass : 'TQSearchStrategyTest',
+	#category : 'TreeQuery-Tests-Query',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Query'
 }
 
-{ #category : #test }
+{ #category : 'test' }
 TQMatchesTreeTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk

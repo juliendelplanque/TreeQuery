@@ -2,16 +2,18 @@
 A TQNodeWrapperTest is a test class for testing the behavior of TQNodeWrapper
 "
 Class {
-	#name : #TQNodeWrapperTest,
-	#superclass : #TestCase,
+	#name : 'TQNodeWrapperTest',
+	#superclass : 'TestCase',
 	#instVars : [
 		'node',
 		'nodeWrapper'
 	],
-	#category : #'TreeQuery-Tests-Query'
+	#category : 'TreeQuery-Tests-Query',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Query'
 }
 
-{ #category : #running }
+{ #category : 'running' }
 TQNodeWrapperTest >> setUp [
 	super setUp.
 	node := #(1 
@@ -33,12 +35,12 @@ TQNodeWrapperTest >> setUp [
 							yourself
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQNodeWrapperTest >> testChildrenBlock [
 	self assert: nodeWrapper childrenBlock equals: #allButFirst
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 TQNodeWrapperTest >> testHasParent [
 	nodeWrapper wrappedChildren do: [ :child |
 		self assert: child hasParent ].
@@ -46,13 +48,13 @@ TQNodeWrapperTest >> testHasParent [
 	self deny: nodeWrapper hasParent
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 TQNodeWrapperTest >> testParent [
 	nodeWrapper wrappedChildren do: [ :child |
 		self assert: child parent equals: nodeWrapper ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQNodeWrapperTest >> testWrappedChildren [
 	| wrappedChildren |
 	wrappedChildren := nodeWrapper wrappedChildren.
@@ -61,7 +63,7 @@ TQNodeWrapperTest >> testWrappedChildren [
 		self assert: wrappedChild wrappedNode equals: child ]
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQNodeWrapperTest >> testWrappedNode [
 	self assert: nodeWrapper wrappedNode equals: node
 ]

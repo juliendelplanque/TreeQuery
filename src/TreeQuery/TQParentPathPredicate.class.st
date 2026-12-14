@@ -1,15 +1,17 @@
 Class {
-	#name : #TQParentPathPredicate,
-	#superclass : #TQPathPredicate,
-	#category : #'TreeQuery-Predicates'
+	#name : 'TQParentPathPredicate',
+	#superclass : 'TQPathPredicate',
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQParentPathPredicate >> \ aTQPredicate [
 	^ self parentPredicate: aTQPredicate
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQParentPathPredicate >> matches: aTQNodeWrapper [
 	| withoutFirst |
 	(self path first matches: aTQNodeWrapper)
@@ -22,12 +24,12 @@ TQParentPathPredicate >> matches: aTQNodeWrapper [
 	^ withoutFirst matches: aTQNodeWrapper parent
 ]
 
-{ #category : #composing }
+{ #category : 'composing' }
 TQParentPathPredicate >> parentPredicate: aTQPredicate [
 	^ self concatenateWith: aTQPredicate
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQParentPathPredicate >> pathSeparatorForPrinting [
 	^ $\
 ]

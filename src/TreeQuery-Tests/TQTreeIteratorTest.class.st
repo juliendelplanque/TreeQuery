@@ -2,32 +2,34 @@
 A TreeIteratorTest is a test class for testing the behavior of TreeIterator
 "
 Class {
-	#name : #TQTreeIteratorTest,
-	#superclass : #IteratorTest,
+	#name : 'TQTreeIteratorTest',
+	#superclass : 'IteratorTest',
 	#instVars : [
 		'tree'
 	],
-	#category : #'TreeQuery-Tests-Core'
+	#category : 'TreeQuery-Tests-Core',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Core'
 }
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQTreeIteratorTest class >> isAbstract [
 	^ self = TQTreeIteratorTest
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIteratorTest >> iteratorParentWalk [
 	"Returns the parents of nodes one-by-one as encountered by the iterator during the walk."
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIteratorTest >> iteratorWalk [
 	"Returns the nodes one-by-one as encountered by the iterator during the walk."
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIteratorTest >> objectToWalk [
 	^ #(1 
 					(2 
@@ -45,21 +47,21 @@ TQTreeIteratorTest >> objectToWalk [
 				)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testDecoratedByDuplicateRemoverIterator [
 	iterator := iterator removeDuplicates.
 	
 	self assert: (iterator upToEnd collect: #wrappedNode) equals: self iteratorWalk asOrderedCollection removeDuplicates asArray
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testLast [
 	self assert: iterator last wrappedNode equals: self iteratorWalk last.
 	
 	self should: [ iterator next ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testNext [
 	self iteratorWalk do: [ :array |
 		self assert: iterator next wrappedNode first equals: array first ].
@@ -67,7 +69,7 @@ TQTreeIteratorTest >> testNext [
 	self should: [ iterator next ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testPeek [
 	self iteratorWalk do: [ :array |
 		self assert: iterator peek wrappedNode first equals: array first.
@@ -76,7 +78,7 @@ TQTreeIteratorTest >> testPeek [
 	self should: [ iterator peek ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testPeekParent [
 	self iteratorParentWalk do: [ :array |
 		self assert: (iterator peekParent ifNotNil: [ :p | p wrappedNode first ]) equals: (array ifNotNil: #first).
@@ -85,21 +87,21 @@ TQTreeIteratorTest >> testPeekParent [
 	self should: [ iterator peekParent ] raise: IteratorIsAtEnd
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testUpToAs [
 	self
 		assertCollection: ((iterator upTo: (self iteratorWalk size / 2) rounded as: OrderedCollection) collect: #wrappedNode)
 		equals: ((self iteratorWalk copyFrom: 1 to: (self iteratorWalk size / 2) rounded) as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testUpToEndAs [
 	self
 		assertCollection: ((iterator upToEndAs: OrderedCollection) collect: #wrappedNode)
 		equals: (self iteratorWalk as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testUpToEndInto [
 	| colToAdd |
 	colToAdd := OrderedCollection new.
@@ -114,7 +116,7 @@ TQTreeIteratorTest >> testUpToEndInto [
 		equals: (({ 1 . 2 } , self iteratorWalk) as: OrderedCollection)
 ]
 
-{ #category : #tests }
+{ #category : 'tests' }
 TQTreeIteratorTest >> testUpToInto [
 	| colToAdd |
 	colToAdd := OrderedCollection new.

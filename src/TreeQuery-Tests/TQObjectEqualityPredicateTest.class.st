@@ -2,12 +2,14 @@
 A TQObjectEqualityPredicateTest is a test class for testing the behavior of TQObjectEqualityPredicate
 "
 Class {
-	#name : #TQObjectEqualityPredicateTest,
-	#superclass : #TestCase,
-	#category : #'TreeQuery-Tests-Predicates'
+	#name : 'TQObjectEqualityPredicateTest',
+	#superclass : 'TestCase',
+	#category : 'TreeQuery-Tests-Predicates',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Predicates'
 }
 
-{ #category : #test }
+{ #category : 'test' }
 TQObjectEqualityPredicateTest >> testMatches [
 
 	self assert: (1 asTQPredicate matches: (TQNodeWrapper wrap: 1 childrenBlock: [ :x | #() ])).

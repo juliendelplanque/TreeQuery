@@ -6,17 +6,19 @@ My #childrenBlock instance variable contains a Block defining how to access the 
 My #wrappedChildren method allows one to access the children of the node I wrap themselves wrapped.
 "
 Class {
-	#name : #TQNodeWrapper,
-	#superclass : #Object,
+	#name : 'TQNodeWrapper',
+	#superclass : 'Object',
 	#instVars : [
 		'tqNode',
 		'tqChildrenBlock',
 		'parent'
 	],
-	#category : #'TreeQuery-Core'
+	#category : 'TreeQuery-Core',
+	#package : 'TreeQuery',
+	#tag : 'Core'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQNodeWrapper class >> wrap: anObject childrenBlock: aBlock [
 	^ self new
 		wrappedNode: anObject;
@@ -24,7 +26,7 @@ TQNodeWrapper class >> wrap: anObject childrenBlock: aBlock [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQNodeWrapper class >> wrap: anObject childrenBlock: aBlock parent: aTQNodeWrapper [
 	^ self new
 		wrappedNode: anObject;
@@ -33,7 +35,7 @@ TQNodeWrapper class >> wrap: anObject childrenBlock: aBlock parent: aTQNodeWrapp
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQNodeWrapper class >> wrap: anObject parent: aTQNodeWrapper [
 	^ self new
 		wrappedNode: anObject;
@@ -41,7 +43,7 @@ TQNodeWrapper class >> wrap: anObject parent: aTQNodeWrapper [
 		yourself
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 TQNodeWrapper >> = anObject [
 	"Answer whether the receiver and anObject represent the same object."
 
@@ -54,39 +56,39 @@ TQNodeWrapper >> = anObject [
 				and: [ tqNode = anObject wrappedNode ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> childrenBlock [
 	^ tqChildrenBlock
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> childrenBlock: anObject [
 	tqChildrenBlock := anObject
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQNodeWrapper >> hasParent [
 	^ self parent isNotNil
 ]
 
-{ #category : #comparing }
+{ #category : 'comparing' }
 TQNodeWrapper >> hash [
 	"Answer an integer value that is related to the identity of the receiver."
 
 	^ parent hash bitXor: (tqChildrenBlock hash bitXor: tqNode hash)
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> parent [
 	^ parent
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> parent: anObject [
 	parent := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> wrappedChildren [
 	^ (self childrenBlock value: self wrappedNode) collect: [ :node |
 			self class new
@@ -96,12 +98,12 @@ TQNodeWrapper >> wrappedChildren [
 				yourself ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> wrappedNode [
 	^ tqNode
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQNodeWrapper >> wrappedNode: anObject [
 	tqNode := anObject
 ]

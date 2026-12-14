@@ -1,6 +1,6 @@
-Extension { #name : #TreeQuery }
+Extension { #name : 'TreeQuery' }
 
-{ #category : #'*TreeQuery-Deprecated' }
+{ #category : '*TreeQuery-Deprecated' }
 TreeQuery >> checkMatch [
 	self
 		deprecated: 'Use #matchAnywhere instead.'

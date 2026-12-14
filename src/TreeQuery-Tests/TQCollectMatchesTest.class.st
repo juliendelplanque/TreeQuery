@@ -2,12 +2,14 @@
 A TQCollectMatchesTest is a test class for testing the behavior of TQCollectMatches
 "
 Class {
-	#name : #TQCollectMatchesTest,
-	#superclass : #TQSearchStrategyTest,
-	#category : #'TreeQuery-Tests-Query'
+	#name : 'TQCollectMatchesTest',
+	#superclass : 'TQSearchStrategyTest',
+	#category : 'TreeQuery-Tests-Query',
+	#package : 'TreeQuery-Tests',
+	#tag : 'Query'
 }
 
-{ #category : #test }
+{ #category : 'test' }
 TQCollectMatchesTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk
@@ -18,7 +20,7 @@ TQCollectMatchesTest >> testSearch [
 	self assert: (query runOn: tree childrenBlock: #allButFirst) upToEnd equals: #((2 (2)) (2))
 ]
 
-{ #category : #test }
+{ #category : 'test' }
 TQCollectMatchesTest >> testSearch2 [
 	| query |
 	query := TreeQuery anyWalk

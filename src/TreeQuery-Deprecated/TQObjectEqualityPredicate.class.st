@@ -2,43 +2,44 @@
 Matches if my #object is equal to the wrapped object in the node provided to #matches:.
 "
 Class {
-	#name : #TQObjectEqualityPredicate,
-	#superclass : #TQAtomicPredicate,
+	#name : 'TQObjectEqualityPredicate',
+	#superclass : 'TQAtomicPredicate',
 	#instVars : [
 		'object'
 	],
-	#category : #'TreeQuery-Deprecated'
+	#category : 'TreeQuery-Deprecated',
+	#package : 'TreeQuery-Deprecated'
 }
 
-{ #category : #deprecation }
+{ #category : 'deprecation' }
 TQObjectEqualityPredicate class >> isDeprecated [
 	<generated>
 	^ true
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQObjectEqualityPredicate class >> object: anObject [
 	^ self new
 		object: anObject;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQObjectEqualityPredicate >> matches: aTQNodeWrapper [
 	^ aTQNodeWrapper wrappedNode = self object
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQObjectEqualityPredicate >> object [
 	^ object
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQObjectEqualityPredicate >> object: anObject [
 	object := anObject
 ]
 
-{ #category : #printing }
+{ #category : 'printing' }
 TQObjectEqualityPredicate >> printOn: aStream [
 	super printOn: aStream.
 	aStream nextPut: $(.

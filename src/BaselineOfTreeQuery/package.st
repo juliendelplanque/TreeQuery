@@ -1,1 +1,1 @@
-Package { #name : #BaselineOfTreeQuery }
+Package { #name : 'BaselineOfTreeQuery' }

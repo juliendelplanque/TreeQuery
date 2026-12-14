@@ -7,17 +7,19 @@ My instances need to be initialized calling #initializeForRoot:childrenBlock: pr
 However you should use my class-side method to create new instances of myself.
 "
 Class {
-	#name : #TQTreeIterator,
-	#superclass : #Iterator,
+	#name : 'TQTreeIterator',
+	#superclass : 'Iterator',
 	#instVars : [
 		'childrenBlock',
 		'root',
 		'pruningPredicate'
 	],
-	#category : #'TreeQuery-Core'
+	#category : 'TreeQuery-Core',
+	#package : 'TreeQuery',
+	#tag : 'Core'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator class >> any [
 	"Method to be used when the way the tree is walk does not matter.
 	 When using this method one should not rely on the fact that a breadth first iterator is returned, it might change in the future.
@@ -25,17 +27,17 @@ TQTreeIterator class >> any [
 	^ self breadthFirst
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator class >> breadthFirst [
 	^ TQBreadthFirstIterator
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator class >> depthFirst [
 	^ TQDepthFirstIterator
 ]
 
-{ #category : #example }
+{ #category : 'example' }
 TQTreeIterator class >> exampleBreadthFirst [
 	"In this example, a tree represented by lists of lists is iterated.
 	 For each node (which is an array), the data is stored in first position and
@@ -61,7 +63,7 @@ TQTreeIterator class >> exampleBreadthFirst [
 				) childrenBlock: #allButFirst
 ]
 
-{ #category : #example }
+{ #category : 'example' }
 TQTreeIterator class >> exampleDepthFirst [
 	"In this example, a tree represented by lists of lists is iterated.
 	 For each node (which is an array), the data is stored in first position and
@@ -87,61 +89,61 @@ TQTreeIterator class >> exampleDepthFirst [
 				) childrenBlock: #allButFirst
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQTreeIterator class >> root: anObject [
 	^ self root: anObject childrenBlock: #children
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQTreeIterator class >> root: anObject childrenBlock: aBlock [
 	^ self new
 		initializeForRoot: anObject childrenBlock: aBlock;
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQTreeIterator >> atEnd [
 	^ self hasNext not
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> childrenBlock [
 	^ childrenBlock
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TQTreeIterator >> initialize [
 	super initialize.
 	self pruningPredicate: [ :node | false ] asTQPredicate
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 TQTreeIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	root := anObject.
 	childrenBlock := aBlock
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> next [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> peek [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> peekParent [
 	^ self subclassResponsibility
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> pruningPredicate [
 	^ pruningPredicate
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQTreeIterator >> pruningPredicate: anObject [
 	pruningPredicate := anObject
 ]

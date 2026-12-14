@@ -1,14 +1,16 @@
 Class {
-	#name : #TQCompositePredicate,
-	#superclass : #TQPredicate,
+	#name : 'TQCompositePredicate',
+	#superclass : 'TQPredicate',
 	#instVars : [
 		'predicate',
 		'predicatesForChildren'
 	],
-	#category : #'TreeQuery-Predicates'
+	#category : 'TreeQuery-Predicates',
+	#package : 'TreeQuery',
+	#tag : 'Predicates'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 TQCompositePredicate class >> predicate: aTQPredicate children: aCollectionOfTQPredicates [
 	^ self new
 		predicate: aTQPredicate;
@@ -16,7 +18,7 @@ TQCompositePredicate class >> predicate: aTQPredicate children: aCollectionOfTQP
 		yourself
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 TQCompositePredicate >> matches: aTQNodeWrapper [
 	(self predicate matches: aTQNodeWrapper)
 		ifFalse: [ ^ false ].
@@ -26,7 +28,7 @@ TQCompositePredicate >> matches: aTQNodeWrapper [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> matchingChildrenFor: aTQNodeWrapper [
 	^ self
 		matchingChildrenFor: aTQNodeWrapper
@@ -34,7 +36,7 @@ TQCompositePredicate >> matchingChildrenFor: aTQNodeWrapper [
 			TQPredicateWasNotMatched signal: notMatchedPredicate ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> matchingChildrenFor: aTQNodeWrapper collect: collectBlock ifNotMatchedPredicate: aBlock [
 	| wrappedChildren |
 	wrappedChildren := aTQNodeWrapper wrappedChildren copy asOrderedCollection.
@@ -47,27 +49,27 @@ TQCompositePredicate >> matchingChildrenFor: aTQNodeWrapper collect: collectBloc
 			ifNone: [ aBlock cull: queryChild ] ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> matchingChildrenFor: aTQNodeWrapper ifNotMatchedPredicate: aBlock [
 	^ self matchingChildrenFor: aTQNodeWrapper collect: #yourself ifNotMatchedPredicate: aBlock
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> predicate [
 	^ predicate
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> predicate: anObject [
 	predicate := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> predicatesForChildren [
 	^ predicatesForChildren
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 TQCompositePredicate >> predicatesForChildren: anObject [
 	predicatesForChildren := anObject
 ]

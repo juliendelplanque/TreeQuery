@@ -1,10 +1,12 @@
 Class {
-	#name : #TQMatchesTree,
-	#superclass : #TQSearchStrategy,
-	#category : #'TreeQuery-Query'
+	#name : 'TQMatchesTree',
+	#superclass : 'TQSearchStrategy',
+	#category : 'TreeQuery-Query',
+	#package : 'TreeQuery',
+	#tag : 'Query'
 }
 
-{ #category : #searching }
+{ #category : 'searching' }
 TQMatchesTree >> search: aTQIterator [
 	^ self predicate matches: aTQIterator next
 ]

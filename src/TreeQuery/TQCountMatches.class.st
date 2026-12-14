@@ -1,10 +1,12 @@
 Class {
-	#name : #TQCountMatches,
-	#superclass : #TQSearchStrategy,
-	#category : #'TreeQuery-Query'
+	#name : 'TQCountMatches',
+	#superclass : 'TQSearchStrategy',
+	#category : 'TreeQuery-Query',
+	#package : 'TreeQuery',
+	#tag : 'Query'
 }
 
-{ #category : #searching }
+{ #category : 'searching' }
 TQCountMatches >> search: aTQIterator [
 	^ ((aTQIterator
 			outputTo: [ :node | self predicate matches: node ] selectIt)

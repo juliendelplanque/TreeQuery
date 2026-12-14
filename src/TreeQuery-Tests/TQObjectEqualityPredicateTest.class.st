@@ -9,7 +9,7 @@ Class {
 	#tag : 'Predicates'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQObjectEqualityPredicateTest >> testMatches [
 
 	self assert: (1 asTQPredicate matches: (TQNodeWrapper wrap: 1 childrenBlock: [ :x | #() ])).

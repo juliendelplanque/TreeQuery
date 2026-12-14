@@ -101,11 +101,6 @@ TQTreeIterator class >> root: anObject childrenBlock: aBlock [
 		yourself
 ]
 
-{ #category : 'testing' }
-TQTreeIterator >> atEnd [
-	^ self hasNext not
-]
-
 { #category : 'accessing' }
 TQTreeIterator >> childrenBlock [
 	^ childrenBlock
@@ -121,16 +116,6 @@ TQTreeIterator >> initialize [
 TQTreeIterator >> initializeForRoot: anObject childrenBlock: aBlock [
 	root := anObject.
 	childrenBlock := aBlock
-]
-
-{ #category : 'accessing' }
-TQTreeIterator >> next [
-	^ self subclassResponsibility
-]
-
-{ #category : 'accessing' }
-TQTreeIterator >> peek [
-	^ self subclassResponsibility
 ]
 
 { #category : 'accessing' }

@@ -20,7 +20,7 @@ TQStrictCompositePredicateTest >> setUp [
 			[ :x | x first isInteger ] asTQPredicate}
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQStrictCompositePredicateTest >> testMatches7 [
 	"Strict mode, it should matches exactly the tree, no additional node is accepted."
 	self deny: (compositePredicate matches: (TQNodeWrapper wrap: #(2 (1) ('str') ($a)) childrenBlock: #allButFirst))

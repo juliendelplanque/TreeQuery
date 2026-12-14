@@ -1,3 +1,6 @@
+"
+I am a path predicate going down the tree. Each predicate of my path after the first must match a child of the node matched by the previous one. I am built with the #/ message.
+"
 Class {
 	#name : 'TQChildPathPredicate',
 	#superclass : 'TQPathPredicate',

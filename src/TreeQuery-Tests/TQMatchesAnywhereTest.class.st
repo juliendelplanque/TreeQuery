@@ -9,7 +9,7 @@ Class {
 	#tag : 'Query'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQMatchesAnywhereTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk
@@ -20,7 +20,7 @@ TQMatchesAnywhereTest >> testSearch [
 	self assert: (query runOn: tree childrenBlock: #allButFirst)
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQMatchesAnywhereTest >> testSearch2 [
 	| query |
 	query := TreeQuery anyWalk

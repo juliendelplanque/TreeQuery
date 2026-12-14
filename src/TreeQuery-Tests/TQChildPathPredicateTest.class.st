@@ -16,7 +16,7 @@ TQChildPathPredicateTest >> setUp [
 	pathPredicate := TQChildPathPredicate path: { [ :array | array first isInteger ] asTQPredicate . [ :array | array first isString ] asTQPredicate }
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQChildPathPredicateTest >> testMatches [
 	| treeWrapped |
 	treeWrapped := TQNodeWrapper wrap: #(1 #('str')) childrenBlock: #allButFirst.
@@ -24,7 +24,7 @@ TQChildPathPredicateTest >> testMatches [
 	self assert: (pathPredicate matches: treeWrapped).
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQChildPathPredicateTest >> testMatches2 [
 	| treeWrapped |
 	treeWrapped := TQNodeWrapper wrap: #(1 #(2)) childrenBlock: #allButFirst.
@@ -32,7 +32,7 @@ TQChildPathPredicateTest >> testMatches2 [
 	self deny: (pathPredicate matches: treeWrapped).
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQChildPathPredicateTest >> testMatches3 [
 	| treeWrapped |
 	treeWrapped := TQNodeWrapper wrap: #(1 #('str' (2))) childrenBlock: #allButFirst.
@@ -40,7 +40,7 @@ TQChildPathPredicateTest >> testMatches3 [
 	self assert: (pathPredicate matches: treeWrapped).
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQChildPathPredicateTest >> testMatches4 [
 	| treeWrapped |
 	treeWrapped := TQNodeWrapper wrap: #(1 (2) ('str') (3)) childrenBlock: #allButFirst.
@@ -48,7 +48,7 @@ TQChildPathPredicateTest >> testMatches4 [
 	self assert: (pathPredicate matches: treeWrapped).
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQChildPathPredicateTest >> testMatches5 [
 	| treeWrapped |
 	treeWrapped := TQNodeWrapper wrap: #(1) childrenBlock: #allButFirst.

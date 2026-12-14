@@ -1,3 +1,6 @@
+"
+I am a search strategy answering true when the predicate matches every node of the tree. TreeQuery uses me for #matchEverywhere.
+"
 Class {
 	#name : 'TQMatchesEverywhere',
 	#superclass : 'TQSearchStrategy',

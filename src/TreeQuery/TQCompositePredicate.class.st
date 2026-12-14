@@ -1,3 +1,6 @@
+"
+I am a predicate matching a node and its children. My predicate matches the node itself, and my predicates for children must each match one of its children. I am created with #predicate:children:.
+"
 Class {
 	#name : 'TQCompositePredicate',
 	#superclass : 'TQPredicate',

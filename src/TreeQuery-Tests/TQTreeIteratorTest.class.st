@@ -4,9 +4,6 @@ A TreeIteratorTest is a test class for testing the behavior of TreeIterator
 Class {
 	#name : 'TQTreeIteratorTest',
 	#superclass : 'IteratorTest',
-	#instVars : [
-		'tree'
-	],
 	#category : 'TreeQuery-Tests-Core',
 	#package : 'TreeQuery-Tests',
 	#tag : 'Core'
@@ -20,12 +17,6 @@ TQTreeIteratorTest class >> isAbstract [
 { #category : 'accessing' }
 TQTreeIteratorTest >> iteratorParentWalk [
 	"Returns the parents of nodes one-by-one as encountered by the iterator during the walk."
-	^ self subclassResponsibility
-]
-
-{ #category : 'accessing' }
-TQTreeIteratorTest >> iteratorWalk [
-	"Returns the nodes one-by-one as encountered by the iterator during the walk."
 	^ self subclassResponsibility
 ]
 

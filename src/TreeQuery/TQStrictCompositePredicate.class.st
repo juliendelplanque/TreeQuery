@@ -1,3 +1,6 @@
+"
+I am a composite predicate that also requires the node to have no other children than the ones matched by my predicates for children.
+"
 Class {
 	#name : 'TQStrictCompositePredicate',
 	#superclass : 'TQCompositePredicate',

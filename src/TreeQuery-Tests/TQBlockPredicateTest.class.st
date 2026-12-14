@@ -15,12 +15,13 @@ Class {
 { #category : 'running' }
 TQBlockPredicateTest >> setUp [
 	"Hooks that subclasses may override to define the fixture of test."
+	super setUp.
 	predicate := TQBlockPredicate new
 						predicateBlock: [ :n | n = 42 ];
 						yourself
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQBlockPredicateTest >> testMatches [
 	self assert: (predicate matches: (TQNodeWrapper wrap: 42 childrenBlock: [ :x | #() ])).
 	

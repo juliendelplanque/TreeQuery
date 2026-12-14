@@ -7,8 +7,9 @@ Class {
 	#instVars : [
 		'object'
 	],
-	#category : 'TreeQuery-Deprecated',
-	#package : 'TreeQuery-Deprecated'
+	#category : 'TreeQuery-Deprecated-Deprecated',
+	#package : 'TreeQuery-Deprecated',
+	#tag : 'Deprecated'
 }
 
 { #category : 'deprecation' }

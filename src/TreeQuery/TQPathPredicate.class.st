@@ -1,3 +1,6 @@
+"
+I am an abstract predicate matching a path of nested nodes. My path is a collection of atomic predicates: the first one matches the node, and the next ones match the nodes reached from it. Subclasses decide the direction of the path, and I print it with my path separator.
+"
 Class {
 	#name : 'TQPathPredicate',
 	#superclass : 'TQPredicate',

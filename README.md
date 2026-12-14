@@ -1,21 +1,23 @@
 # TreeQuery
-[![Build Status](https://travis-ci.com/juliendelplanque/TreeQuery.svg?branch=master)](https://travis-ci.com/juliendelplanque/TreeQuery)
+[![CI](https://github.com/juliendelplanque/TreeQuery/actions/workflows/ci.yml/badge.svg)](https://github.com/juliendelplanque/TreeQuery/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Pharo version](https://img.shields.io/badge/Pharo-7.0-%23aac9ff.svg)](https://pharo.org/download)
-[![Pharo version](https://img.shields.io/badge/Pharo-8.0-%23aac9ff.svg)](https://pharo.org/download)
-[![Pharo version](https://img.shields.io/badge/Pharo-9.0-%23aac9ff.svg)](https://pharo.org/download)
+[![Pharo versions](https://img.shields.io/badge/Pharo-7%20to%2015-%23aac9ff.svg)](https://pharo.org/download)
 
-A framework allowing to manipulate tree data structures easily in Pharo.
+TreeQuery is a framework to query tree data structures in Pharo. A tree is any object graph that you can walk from a root node, given a function returning the children of a node. Queries are built from predicates, combined with composition and paths, and run with a search strategy such as matching the root or collecting all matches.
 
 ## Install
 Execute the following script in a Pharo image to install this project.
 
 ```Smalltalk
 Metacello new
-    repository: 'github://JulienDelplanque/TreeQuery/src';
+    repository: 'github://juliendelplanque/TreeQuery/src';
     baseline: 'TreeQuery';
     load
 ```
+
+## Compatibility
+
+TreeQuery is tested on Pharo 7 to Pharo 15 by the [CI workflow](.github/workflows/ci.yml). It depends on [Iterators](https://github.com/juliendelplanque/Iterators), which the baseline loads automatically.
 
 ## Use as dependency
 To use this project as a dependency, add the following code in your baseline:
@@ -28,8 +30,7 @@ spec baseline: 'TreeQuery' with: [
 ```
 
 ## Usage
-In the future this section will contain a small tutorial.
-The following examples allow to query the tree below (which is a list of list).
+The following examples query the tree below, which is a list of lists.
 
 ```Smalltalk
 tree := #(1 
@@ -55,7 +56,7 @@ For example, the root of the tree has 3 children whose data are `2`, `4` and `4`
 As a first example, we will write a predicate matching a node for which its data is an odd number and has *at least* 2 children for which their data are even number. Such predicate can be written as:
 
 ```Smalltalk
-predicate := [ :n | n first odd ] asTQPredicate children: {
+predicate := [ :n | n first odd ] asTQPredicate predicatesForChildren: {
 		[ :n | n first even ] asTQPredicate.
 		[ :n | n first even ] asTQPredicate }.
 ```
@@ -69,7 +70,7 @@ TreeQuery breadthFirst
 	runOn: tree childrenBlock: #allButFirst. "true"
 ```
 
-The first line creates a new `TreeQuery` that will use a breadth-first iterator to walk the tree. The second line specifies that the purpose of the query is to determinate if the predicate matches the tree or not (return true or false). The third line specify the predicate to use. The last line execute the query on a particular tree and specify how to access, for a given node, its children.
+The first line creates a new `TreeQuery` that will use a breadth-first iterator to walk the tree. The second line specifies that the purpose of the query is to determine whether the predicate matches the tree (it returns true or false). The third line specifies the predicate to use. The last line executes the query on a particular tree and specifies how to access, for a given node, its children.
 
 > Note: It is also possible to walk the tree depth-first, it might impact performance depending on the tree walked.
 
@@ -85,7 +86,7 @@ The first line creates a new `TreeQuery` that will use a breadth-first iterator 
 The previous predicate allows to match a node for which its data is an odd number and has *at least* 2 children for which their data are even number. It is also possible to require exactly 2 children with even number as data. To do that use the following predicate:
 
 ```Smalltalk
-predicate := [ :n | n first odd ] asTQPredicate strictChildren: {
+predicate := [ :n | n first odd ] asTQPredicate strictPredicatesForChildren: {
 		[ :n | n first even ] asTQPredicate.
 		[ :n | n first even ] asTQPredicate }.
 ```
@@ -120,7 +121,7 @@ TreeQuery breadthFirst
 	runOn: tree childrenBlock: #allButFirst. "#(#(1 #(2 #(2)) #(4 #(5 #(6 #(3))) #(4))) #(5 #(6 #(3))))"
 ```
 
-### Various examples:
+### More examples
 
 Search all `SystemWindow` morphs in world that hold a Calypso browser:
 ```Smalltalk

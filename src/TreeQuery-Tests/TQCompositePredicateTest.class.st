@@ -23,42 +23,42 @@ TQCompositePredicateTest >> setUp [
 			[ :x | x first isInteger ] asTQPredicate}
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches [
 	self assert: (compositePredicate matches: (TQNodeWrapper wrap: #(2 ('str') (1)) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches2 [
 	self assert: (compositePredicate matches: (TQNodeWrapper wrap: #(2 (1) ('str')) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches3 [
 	self deny: (compositePredicate matches: (TQNodeWrapper wrap: #('str' (1) (2)) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches4 [
 	self deny: (compositePredicate matches: (TQNodeWrapper wrap: #('str' (1)) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches5 [
 	self deny: (compositePredicate matches: (TQNodeWrapper wrap: #('str' (1 (2))) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches6 [
 	self deny: (compositePredicate matches: (TQNodeWrapper wrap: #(0 (1 (2))) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatches7 [
 	self assert: (compositePredicate matches: (TQNodeWrapper wrap: #(2 (1) ('str') ($a)) childrenBlock: #allButFirst))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatchingChildrenFor [
 	| matchingChildren |
 	matchingChildren := (compositePredicate matchingChildrenFor: (TQNodeWrapper wrap: #(2 (1) ('str')) childrenBlock: #allButFirst)).
@@ -72,7 +72,7 @@ TQCompositePredicateTest >> testMatchingChildrenFor [
 	self assert: matchingChildren second childrenBlock equals: #allButFirst.
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatchingChildrenForIfNotMatchedPredicate [
 	| matchingChildren |
 	matchingChildren := (compositePredicate matchingChildrenFor: (TQNodeWrapper wrap: #(2 (1)) childrenBlock: #allButFirst) ifNotMatchedPredicate: [ 42 ]).
@@ -85,7 +85,7 @@ TQCompositePredicateTest >> testMatchingChildrenForIfNotMatchedPredicate [
 	self assert: matchingChildren second childrenBlock equals: #allButFirst.
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCompositePredicateTest >> testMatchingChildrenForWithUnmatchedPredicate [
 	self should: [ compositePredicate matchingChildrenFor: (TQNodeWrapper wrap: #(2 (1) ) childrenBlock: #allButFirst) ] raise: TQPredicateWasNotMatched.
 ]

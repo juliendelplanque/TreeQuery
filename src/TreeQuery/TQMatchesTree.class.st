@@ -1,3 +1,6 @@
+"
+I am a search strategy answering true when the predicate matches the root of the tree. TreeQuery uses me for #matchTree.
+"
 Class {
 	#name : 'TQMatchesTree',
 	#superclass : 'TQSearchStrategy',

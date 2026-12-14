@@ -5,8 +5,9 @@ My users just need to override #childrenSelector returning the selector of the m
 "
 Trait {
 	#name : 'TQIterable',
-	#category : 'TreeQuery-Deprecated',
-	#package : 'TreeQuery-Deprecated'
+	#category : 'TreeQuery-Deprecated-Deprecated',
+	#package : 'TreeQuery-Deprecated',
+	#tag : 'Deprecated'
 }
 
 { #category : 'deprecation' }
@@ -15,7 +16,7 @@ TQIterable classSide >> isDeprecated [
 	^ true
 ]
 
-{ #category : 'accessor' }
+{ #category : 'accessing' }
 TQIterable >> anyIterator [
 	"Returns an iterator for which we do not know the walking strategy.
 	 It should be used to implement methods that do not care about the order in which the tree is walked."

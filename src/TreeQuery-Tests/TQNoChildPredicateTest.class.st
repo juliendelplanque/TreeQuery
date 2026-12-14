@@ -9,7 +9,7 @@ Class {
 	#tag : 'Predicates'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQNoChildPredicateTest >> testMatches [
 	self assert: (TQNoChildPredicate new matches: (TQNodeWrapper wrap: nil childrenBlock: [ :x | #() ])).
 	

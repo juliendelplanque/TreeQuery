@@ -19,7 +19,7 @@ TQPathPredicateTest >> setUp [
 	pathPredicate := TQPathPredicate path: { [ :array | array first isInteger ] asTQPredicate . [ :array | array first isString ] asTQPredicate }
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQPathPredicateTest >> testConcatenateWith [
 	| newPredicate |
 	newPredicate := [ :x | x = 3 ] asTQPredicate.
@@ -29,7 +29,7 @@ TQPathPredicateTest >> testConcatenateWith [
 	self assert: pathPredicate path last equals: newPredicate
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQPathPredicateTest >> testWithoutFirstPredicate [
 	| secondPredicate withoutFirst |
 	self assert: pathPredicate path size equals: 2.

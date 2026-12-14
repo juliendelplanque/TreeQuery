@@ -19,6 +19,7 @@ TQSearchStrategyTest class >> isAbstract [
 
 { #category : 'running' }
 TQSearchStrategyTest >> setUp [
+	super setUp.
 	tree := #(1 
 		(2 
 			(2)

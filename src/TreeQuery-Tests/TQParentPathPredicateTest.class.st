@@ -19,7 +19,7 @@ TQParentPathPredicateTest >> setUp [
 	parentPredicate := TQParentPathPredicate path: { TQAnyPredicate new . [ :parent | parent first odd ] asTQPredicate }
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQParentPathPredicateTest >> testMatches [
 	| node |
 	node := (TQNodeWrapper wrap: #(1 (2) (3)) childrenBlock: #allButFirst) wrappedChildren first.
@@ -27,7 +27,7 @@ TQParentPathPredicateTest >> testMatches [
 	self assert: (parentPredicate matches: node)
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQParentPathPredicateTest >> testMatches2 [
 	| node |
 	node := (TQNodeWrapper wrap: #(2 (2) (3)) childrenBlock: #allButFirst) wrappedChildren first.
@@ -35,7 +35,7 @@ TQParentPathPredicateTest >> testMatches2 [
 	self deny: (parentPredicate matches: node)
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQParentPathPredicateTest >> testMatches3 [
 	| node |
 	node := (TQNodeWrapper wrap: #(1 (2) (3)) childrenBlock: #allButFirst).

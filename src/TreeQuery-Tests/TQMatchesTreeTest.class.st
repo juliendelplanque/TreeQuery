@@ -9,7 +9,7 @@ Class {
 	#tag : 'Query'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQMatchesTreeTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk

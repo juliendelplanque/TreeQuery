@@ -1,3 +1,6 @@
+"
+I am a deprecated tree node holding some data and its children. New code should use plain collections with a children block instead.
+"
 Class {
 	#name : 'TQNode',
 	#superclass : 'Object',
@@ -5,8 +8,9 @@ Class {
 		'data',
 		'children'
 	],
-	#category : 'TreeQuery-Deprecated',
-	#package : 'TreeQuery-Deprecated'
+	#category : 'TreeQuery-Deprecated-Deprecated',
+	#package : 'TreeQuery-Deprecated',
+	#tag : 'Deprecated'
 }
 
 { #category : 'deprecation' }

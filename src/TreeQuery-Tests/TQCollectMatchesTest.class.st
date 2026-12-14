@@ -9,7 +9,7 @@ Class {
 	#tag : 'Query'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCollectMatchesTest >> testSearch [
 	| query |
 	query := TreeQuery anyWalk
@@ -20,7 +20,7 @@ TQCollectMatchesTest >> testSearch [
 	self assert: (query runOn: tree childrenBlock: #allButFirst) upToEnd equals: #((2 (2)) (2))
 ]
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQCollectMatchesTest >> testSearch2 [
 	| query |
 	query := TreeQuery anyWalk

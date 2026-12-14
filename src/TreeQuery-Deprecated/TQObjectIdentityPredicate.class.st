@@ -4,15 +4,10 @@ Matches if my #object is identical (i.e I use #==) to the wrapped object in the 
 Class {
 	#name : 'TQObjectIdentityPredicate',
 	#superclass : 'TQObjectEqualityPredicate',
-	#category : 'TreeQuery-Deprecated',
-	#package : 'TreeQuery-Deprecated'
+	#category : 'TreeQuery-Deprecated-Deprecated',
+	#package : 'TreeQuery-Deprecated',
+	#tag : 'Deprecated'
 }
-
-{ #category : 'deprecation' }
-TQObjectIdentityPredicate class >> isDeprecated [
-	<generated>
-	^ true
-]
 
 { #category : 'testing' }
 TQObjectIdentityPredicate >> matches: aTQNodeWrapper [

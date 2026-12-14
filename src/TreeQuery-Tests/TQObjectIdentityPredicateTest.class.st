@@ -9,7 +9,7 @@ Class {
 	#tag : 'Predicates'
 }
 
-{ #category : 'test' }
+{ #category : 'tests' }
 TQObjectIdentityPredicateTest >> testMatches [
 	| object |
 	object := Object new.

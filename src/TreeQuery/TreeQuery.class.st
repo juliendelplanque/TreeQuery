@@ -1,3 +1,6 @@
+"
+I am the entry point of TreeQuery. I hold the predicate to match, the search strategy class, the iterator class and an optional pruning predicate. Choose how the tree is walked with #anyWalk, #breadthFirst or #depthFirst, then run me with #runOn:childrenBlock: to get the result of my search strategy.
+"
 Class {
 	#name : 'TreeQuery',
 	#superclass : 'Object',
